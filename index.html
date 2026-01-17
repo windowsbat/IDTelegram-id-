@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Scroll Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 200vh; /* чтобы был скролл */
+            background: linear-gradient(180deg, #0f0f0f, #1a1a1a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .text {
+            font-size: 64px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(60px) scale(0.9);
+            transition: all 1s ease;
+        }
+
+        .text.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="text" id="text">
+        иди нафиг!
+    </div>
+
+    <script>
+        const text = document.getElementById('text');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    text.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        observer.observe(text);
+    </script>
+
+</body>
+</html>
